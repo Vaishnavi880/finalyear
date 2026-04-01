@@ -8,8 +8,7 @@ echo === [1/4] Checking for Python 3 ===
 python --version >nul 2>&1
 IF ERRORLEVEL 1 (
     echo ERROR: python not found. Install from https://www.python.org/downloads/
-    pause
-    exit /b 1
+    pause & exit /b 1
 )
 python --version
 
@@ -34,15 +33,16 @@ venv\Scripts\pip install ^
     h5py ^
     mtcnn ^
     "tensorflow==2.13.0" ^
-    keras_preprocessing
+    keras_preprocessing ^
+    resemblyzer ^
+    sounddevice ^
+    scipy
 echo All dependencies installed.
 
 echo.
 echo === [4/4] Launching the app ===
-IF NOT EXIST "nameslist.txt" (
-    type nul > nameslist.txt
-    echo Created empty nameslist.txt
-)
+IF NOT EXIST "nameslist.txt" type nul > nameslist.txt
+IF NOT EXIST "data\voice_classifiers\" mkdir data\voice_classifiers
 
 venv\Scripts\python app-gui.py
 pause

@@ -1,6 +1,6 @@
 #!/bin/bash
-# run.sh — Launch the Face Recognition app (assumes setup is already done)
-# Run: bash run.sh
+# run.sh — Launch the Face & Voice Recognition app (macOS/Linux)
+# Run: ./run.sh
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$PROJECT_DIR"
@@ -13,5 +13,7 @@ fi
 if [ ! -f "nameslist.txt" ]; then
     touch nameslist.txt
 fi
+
+mkdir -p ./data/voice_classifiers
 
 venv/bin/python3 app-gui.py
