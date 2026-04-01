@@ -1,0 +1,122 @@
+====================================================================
+ FACE RECOGNITION PROJECT — COMMANDS REFERENCE
+====================================================================
+
+ONE-SHOT (recommended)
+-----------------------
+bash setup_and_run.sh
+
+    Runs all steps below automatically and then launches the app.
+    Safe to run again — it skips steps that are already done.
+
+
+--------------------------------------------------------------------
+STEP-BY-STEP (manual)
+--------------------------------------------------------------------
+
+1. Check Python version
+   ---------------------
+   python3 --version
+
+   WHY: The project requires Python 3. This confirms the right
+   interpreter is available before doing anything else.
+
+
+2. Install HDF5 (macOS / Homebrew)
+   ---------------------------------
+   brew install hdf5
+
+   WHY: h5py (used by this project) is a Python wrapper around the
+   HDF5 C library. pip cannot install it unless the native library
+   is present on the system first. Homebrew puts it at
+   /opt/homebrew/opt/hdf5.
+
+
+3. Create a virtual environment
+   ------------------------------
+   python3 -m venv venv
+
+   WHY: A venv is an isolated Python environment. Installing
+   packages here keeps them separate from your system Python and
+   from other projects, preventing version conflicts.
+
+
+4. Activate the virtual environment (optional for manual use)
+   ------------------------------------------------------------
+   source venv/bin/activate      # macOS / Linux
+   venv\Scripts\activate         # Windows
+
+   WHY: After activation, 'python' and 'pip' commands resolve to
+   the ones inside the venv instead of the system-wide ones. This
+   means you don't have to prefix every command with 'venv/bin/'.
+
+
+5. Upgrade pip inside the venv
+   -----------------------------
+   venv/bin/pip install --upgrade pip
+
+   WHY: The Python 3.9 venv ships with pip 21, which is too old to
+   download modern wheels. Upgrading to the latest pip avoids
+   build failures and speeds up downloads.
+
+
+6. Install project dependencies
+   ------------------------------
+   venv/bin/pip install \
+       opencv-python==4.8.1.78 \
+       opencv-contrib-python==4.8.1.78 \
+       "Pillow==9.0.1" \
+       imutils==0.5.3 \
+       h5py
+
+   Package purposes:
+   - opencv-python          : Core OpenCV — image I/O, webcam
+                              capture, drawing rectangles/text.
+   - opencv-contrib-python  : Extra OpenCV modules, including
+                              cv2.face (LBPHFaceRecognizer used
+                              for face recognition).
+   - Pillow                 : Python Imaging Library — image
+                              manipulation helpers.
+   - imutils                : Convenience wrappers around OpenCV
+                              (resize, rotate, etc.).
+   - h5py                   : HDF5 file I/O — used internally when
+                              saving/loading model data.
+
+   NOTE: requirements.txt lists h5py==2.10.0 but that version
+   cannot build against modern HDF5. The script installs the
+   latest h5py which is fully backwards-compatible.
+
+
+7. Run the app
+   ------------
+   venv/bin/python3 app-gui.py
+
+   WHY: Launches the Tkinter GUI (app-gui.py is the entry point).
+   The app lets you:
+     • Sign up  — capture 300 face images and train a classifier
+     • Check a User — run live face recognition via webcam
+   Press 'q' inside the webcam window to close it.
+
+
+--------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------
+
+"nameslist.txt not found"
+    touch nameslist.txt
+    The app reads this file on startup to load existing users.
+    Creating an empty file fixes the crash.
+
+"libhdf5.dylib not found"
+    brew install hdf5
+    The HDF5 native library must be installed before h5py can work.
+
+"cv2.face has no attribute LBPHFaceRecognizer_create"
+    Make sure opencv-contrib-python is installed (not just
+    opencv-python). The 'contrib' package includes the face module.
+
+Camera permission denied (macOS)
+    Go to System Settings → Privacy & Security → Camera and grant
+    access to Terminal (or your IDE).
+
+====================================================================
