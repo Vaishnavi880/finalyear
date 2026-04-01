@@ -54,7 +54,7 @@ venv/bin/pip install \
     imutils==0.5.3 \
     h5py \
     mtcnn \
-    tensorflow-macos \
+    "tensorflow==2.13.0" \
     keras_preprocessing
 
 echo "All dependencies installed."
