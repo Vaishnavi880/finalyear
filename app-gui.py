@@ -100,7 +100,7 @@ class StartPage(tk.Frame):
         tk.Label(self, text="  Home Page  ",
                  font=controller.title_font, fg="#263942").grid(row=0, column=0, pady=(20, 10))
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", width=22, ipady=5)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", width=22)
         tk.Button(self, text="Sign Up",
                   command=lambda: controller.show_frame("PageOne"),
                   **btn_cfg).grid(row=1, column=0, pady=5)
@@ -113,7 +113,7 @@ class StartPage(tk.Frame):
                   command=self._go_voice_check,
                   **btn_cfg).grid(row=3, column=0, pady=5)
 
-        tk.Button(self, text="Quit", fg="#263942", bg="#ffffff", width=22, ipady=5,
+        tk.Button(self, text="Quit", fg="#263942", bg="#ffffff", width=22,
                   command=self._quit).grid(row=4, column=0, pady=5)
 
     def _go_face_check(self):
@@ -148,10 +148,10 @@ class PageOne(tk.Frame):
                                   font='Helvetica 11', width=22)
         self.user_name.grid(row=0, column=1, pady=20, padx=10)
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", ipady=5, ipadx=12, pady=10)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", pady=10)
         tk.Button(self, text="Cancel",
                   command=lambda: controller.show_frame("StartPage"),
-                  fg="#263942", bg="#f0f0f0", ipady=5, ipadx=12, pady=10).grid(row=1, column=0)
+                  fg="#263942", bg="#f0f0f0", pady=10).grid(row=1, column=0, ipady=5, ipadx=12)
         tk.Button(self, text="Next", command=self._next, **btn_cfg).grid(row=1, column=1)
         tk.Button(self, text="Clear", command=self._clear, **btn_cfg).grid(row=1, column=2)
 
@@ -198,11 +198,11 @@ class PageTwo(tk.Frame):
         self.dropdown["menu"].config(bg="lightgrey")
         self.dropdown.grid(row=1, column=0, columnspan=2, ipadx=8, padx=10, pady=10)
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", ipady=5, ipadx=12, pady=10)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", pady=10)
         tk.Button(self, text="Cancel",
                   command=lambda: controller.show_frame("StartPage"),
-                  fg="#263942", bg="#f0f0f0", ipady=5, ipadx=12, pady=10).grid(
-            row=2, column=0, padx=10)
+                  fg="#263942", bg="#f0f0f0", pady=10).grid(
+            row=2, column=0, padx=10, ipady=5, ipadx=12)
         tk.Button(self, text="Next", command=self._next, **btn_cfg).grid(
             row=2, column=1, padx=10)
 
@@ -247,7 +247,7 @@ class PageThree(tk.Frame):
             font='Helvetica 10', fg="#555555", wraplength=400)
         self.status_label.grid(row=1, column=0, columnspan=2, pady=6)
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", ipadx=10, ipady=6, padx=10, pady=10)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", padx=10, pady=10)
         tk.Button(self, text="Capture Face Dataset",
                   command=self._capture, **btn_cfg).grid(row=2, column=0)
         tk.Button(self, text="Train Face Model",
@@ -256,8 +256,8 @@ class PageThree(tk.Frame):
         tk.Button(self, text="Next: Voice Setup  →",
                   command=self._go_voice,
                   fg="#ffffff", bg="#1a7a4a",
-                  ipadx=10, ipady=6, padx=10, pady=10).grid(
-            row=3, column=0, columnspan=2)
+                  padx=10, pady=10).grid(
+            row=3, column=0, columnspan=2, ipadx=10, ipady=6)
 
     def _capture(self):
         self.status_label.config(text="Camera opening — look straight at it.")
@@ -316,7 +316,7 @@ class VoiceCapturePage(tk.Frame):
         self._bar_fill = self.progress_bar.create_rectangle(
             0, 0, 0, 18, fill="#263942", width=0)
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", ipadx=10, ipady=5, padx=8, pady=8)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", padx=8, pady=8)
         self.record_btn = tk.Button(self, text="Start Voice Recording",
                                     command=self._start_recording, **btn_cfg)
         self.record_btn.grid(row=4, column=0)
@@ -324,14 +324,14 @@ class VoiceCapturePage(tk.Frame):
         tk.Button(self, text="Skip (no voice)",
                   command=self._skip,
                   fg="#888888", bg="#f0f0f0",
-                  ipadx=10, ipady=5, padx=8, pady=8).grid(row=4, column=1)
+                  padx=8, pady=8).grid(row=4, column=1, ipadx=10, ipady=5)
 
         self.train_btn = tk.Button(self, text="Train Voice Model",
                                    command=self._train,
                                    fg="#ffffff", bg="#1a7a4a",
-                                   ipadx=10, ipady=5, pady=8,
+                                   pady=8,
                                    state=tk.DISABLED)
-        self.train_btn.grid(row=5, column=0, columnspan=2)
+        self.train_btn.grid(row=5, column=0, columnspan=2, ipadx=10, ipady=5)
 
     # Called from background thread via self.after() — safe on all platforms
     def _update_progress_ui(self, i, total):
@@ -405,14 +405,14 @@ class PageFour(tk.Frame):
                  font='Helvetica 10', fg="#555555", justify="center").grid(
             row=1, column=0, columnspan=2, pady=6)
 
-        btn_cfg = dict(fg="#ffffff", bg="#263942", ipadx=12, ipady=7, padx=12, pady=12)
+        btn_cfg = dict(fg="#ffffff", bg="#263942", padx=12, pady=12)
         tk.Button(self, text="Start Face Recognition",
                   command=self._run_face, **btn_cfg).grid(row=2, column=0)
 
         tk.Button(self, text="Home",
                   command=lambda: controller.show_frame("StartPage"),
                   fg="#263942", bg="#f0f0f0",
-                  ipadx=12, ipady=7, padx=12, pady=12).grid(row=2, column=1)
+                  padx=12, pady=12).grid(row=2, column=1, ipadx=12, ipady=7)
 
     def _run_face(self):
         main_app(self.controller.active_name)
@@ -446,13 +446,13 @@ class VoiceCheckPage(tk.Frame):
         self.listen_btn = tk.Button(self, text="Start Listening",
                                     command=self._run_voice,
                                     fg="#ffffff", bg="#263942",
-                                    ipadx=16, ipady=7, padx=12, pady=10)
+                                    padx=12, pady=10)
         self.listen_btn.grid(row=3, column=0)
 
         tk.Button(self, text="Home",
                   command=lambda: controller.show_frame("StartPage"),
                   fg="#263942", bg="#f0f0f0",
-                  ipadx=16, ipady=7, padx=12, pady=10).grid(row=3, column=1)
+                  padx=12, pady=10).grid(row=3, column=1)
 
     def _run_voice(self):
         if self._running:
